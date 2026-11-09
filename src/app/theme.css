@@ -482,6 +482,113 @@ kbd {
   margin: 0;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.view-subtitle,
+.storage-note {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+}
+
+.inline-field {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.inline-field select,
+.search-field {
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  background: var(--surface-strong);
+}
+
+.inline-field select {
+  min-width: 10rem;
+  padding: 0.65rem 2rem 0.65rem 0.75rem;
+  color: var(--text);
+}
+
+.table-toolbar {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.search-field {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0 0.75rem;
+  color: var(--muted);
+}
+
+.search-field input {
+  width: 100%;
+  border: 0;
+  padding: 0.75rem 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.vocabulary-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.vocabulary-table th,
+.vocabulary-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.vocabulary-table th {
+  color: var(--muted);
+  background: #f9f6ef;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.vocabulary-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.table-characters {
+  min-width: 10rem;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.empty-table {
+  padding: 2rem;
+  color: var(--muted);
+  text-align: center;
+}
+
 @media (max-width: 640px) {
   .site-header {
     align-items: flex-start;
@@ -518,6 +625,10 @@ kbd {
 
   .sentence-card .characters {
     font-size: clamp(1.75rem, 8vw, 2rem);
+  }
+
+  .table-toolbar {
+    flex-direction: column;
   }
 }
 
