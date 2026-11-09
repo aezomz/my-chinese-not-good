@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "chinese-basics",
+  "name": "Chinese Basics",
+  "nativeLanguage": "en",
+  "cards": [
+    { "id": "hello", "kind": "word", "simplified": "你好", "pinyin": "nǐ hǎo", "translation": "hello" },
+    { "id": "thank-you", "kind": "word", "simplified": "谢谢", "traditional": "謝謝", "pinyin": "xiè xie", "translation": "thank you" },
+    { "id": "goodbye", "kind": "word", "simplified": "再见", "traditional": "再見", "pinyin": "zài jiàn", "translation": "goodbye" },
+    { "id": "please", "kind": "word", "simplified": "请", "traditional": "請", "pinyin": "qǐng", "translation": "please" },
+    { "id": "sorry", "kind": "word", "simplified": "对不起", "traditional": "對不起", "pinyin": "duì bu qǐ", "translation": "sorry" },
+    { "id": "yes", "kind": "word", "simplified": "是", "pinyin": "shì", "translation": "yes; to be" },
+    { "id": "no", "kind": "word", "simplified": "不是", "pinyin": "bú shì", "translation": "no; is not" },
+    { "id": "my-name-is", "kind": "sentence", "simplified": "我叫小明。", "pinyin": "Wǒ jiào Xiǎomíng.", "translation": "My name is Xiaoming." },
+    { "id": "nice-to-meet-you", "kind": "sentence", "simplified": "很高兴认识你。", "traditional": "很高興認識你。", "pinyin": "Hěn gāoxìng rènshi nǐ.", "translation": "Nice to meet you." },
+    { "id": "where", "kind": "word", "simplified": "哪里", "traditional": "哪裡", "pinyin": "nǎ lǐ", "translation": "where" },
+    { "id": "today", "kind": "word", "simplified": "今天", "pinyin": "jīn tiān", "translation": "today" },
+    { "id": "tomorrow", "kind": "word", "simplified": "明天", "pinyin": "míng tiān", "translation": "tomorrow" },
+    { "id": "i-understand", "kind": "sentence", "simplified": "我明白了。", "pinyin": "Wǒ míngbai le.", "translation": "I understand." },
+    { "id": "repeat-please", "kind": "sentence", "simplified": "请再说一遍。", "traditional": "請再說一遍。", "pinyin": "Qǐng zài shuō yí biàn.", "translation": "Please say it again." },
+    { "id": "learning-chinese", "kind": "sentence", "simplified": "我正在学习中文。", "traditional": "我正在學習中文。", "pinyin": "Wǒ zhèngzài xuéxí Zhōngwén.", "translation": "I am learning Chinese." }
+  ]
+}
