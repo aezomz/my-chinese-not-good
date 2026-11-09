@@ -1,6 +1,6 @@
 import * as AlertDialog from "@radix-ui/react-alert-dialog"
 import { Plus } from "lucide-react"
-import { useMemo, useState } from "react"
+import { useMemo, useRef, useState } from "react"
 import { z } from "zod"
 
 import { storageFailure, type StorageResult } from "../../shared/storage"
@@ -25,6 +25,7 @@ export function DecksView({ bundledDecks, deckRepository, progressRepository, on
   const [importOpen, setImportOpen] = useState(false)
   const [resetOpen, setResetOpen] = useState(false)
   const [revision, setRevision] = useState(0)
+  const importButtonRef = useRef<HTMLButtonElement>(null)
   const importedDecks = useMemo(() => deckRepository.list(), [deckRepository, revision])
   const bundledIds = useMemo(() => new Set(bundledDecks.map((deck) => deck.id)), [bundledDecks])
 
@@ -89,7 +90,7 @@ export function DecksView({ bundledDecks, deckRepository, progressRepository, on
           <p className="eyebrow">Stored only in this browser</p>
           <h1 id="decks-heading">Decks</h1>
         </div>
-        <button type="button" className="primary-button" onClick={() => setImportOpen(true)}>
+        <button ref={importButtonRef} type="button" className="primary-button" onClick={() => setImportOpen(true)}>
           <Plus size={18} aria-hidden="true" /> Import JSON
         </button>
       </div>
@@ -106,7 +107,12 @@ export function DecksView({ bundledDecks, deckRepository, progressRepository, on
       </div>
 
       <button type="button" className="text-button danger" onClick={() => setResetOpen(true)}>Reset all local data</button>
-      <ImportDeckDialog open={importOpen} onOpenChange={setImportOpen} onImport={importText} />
+      <ImportDeckDialog
+        open={importOpen}
+        onOpenChange={setImportOpen}
+        onImport={importText}
+        returnFocusRef={importButtonRef}
+      />
 
       <AlertDialog.Root open={resetOpen} onOpenChange={setResetOpen}>
         <AlertDialog.Portal>

@@ -30,6 +30,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  overflow-x: hidden;
   background: var(--page);
   color: var(--text);
 }
@@ -52,6 +53,16 @@ select:focus-visible {
 
 .app-shell {
   min-height: 100vh;
+}
+
+.storage-recovery {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: #fbe9e7;
+  color: #852b25;
 }
 
 .site-header {

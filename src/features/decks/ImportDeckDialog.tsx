@@ -1,5 +1,5 @@
 import * as Dialog from "@radix-ui/react-dialog"
-import { useState } from "react"
+import { useState, type RefObject } from "react"
 
 import type { StorageResult } from "../../shared/storage"
 
@@ -7,6 +7,7 @@ interface Props {
   open: boolean
   onOpenChange: (open: boolean) => void
   onImport: (text: string) => StorageResult<{ deckId: string }>
+  returnFocusRef?: RefObject<HTMLElement | null>
 }
 
 function readFile(file: File): Promise<string> {
@@ -18,7 +19,7 @@ function readFile(file: File): Promise<string> {
   })
 }
 
-export function ImportDeckDialog({ open, onOpenChange, onImport }: Props) {
+export function ImportDeckDialog({ open, onOpenChange, onImport, returnFocusRef }: Props) {
   const [text, setText] = useState("")
   const [message, setMessage] = useState<{ kind: "success" | "error"; text: string } | null>(null)
 
@@ -33,7 +34,15 @@ export function ImportDeckDialog({ open, onOpenChange, onImport }: Props) {
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="dialog-overlay" />
-        <Dialog.Content className="dialog-content" aria-describedby="import-description">
+        <Dialog.Content
+          className="dialog-content"
+          aria-describedby="import-description"
+          onCloseAutoFocus={(event) => {
+            if (!returnFocusRef?.current) return
+            event.preventDefault()
+            returnFocusRef.current.focus()
+          }}
+        >
           <div className="dialog-heading">
             <div>
               <Dialog.Title>Import a deck</Dialog.Title>
