@@ -310,6 +310,178 @@ h1 {
   color: #285c38;
 }
 
+.study-view {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.study-header,
+.study-status,
+.study-layout,
+.confidence-controls,
+.card-reveal-controls {
+  display: flex;
+  align-items: center;
+}
+
+.study-header {
+  justify-content: space-between;
+}
+
+.study-header h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.study-status {
+  gap: 0.75rem;
+  color: var(--muted);
+}
+
+.study-layout {
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.flashcard {
+  display: flex;
+  flex: 1;
+  min-height: 27rem;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  padding: clamp(1.5rem, 6vw, 4.5rem);
+  overflow-wrap: anywhere;
+  background: var(--surface);
+  box-shadow: 0 1.3rem 3.5rem rgb(55 48 35 / 8%);
+  text-align: center;
+}
+
+.card-kind {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.characters,
+.traditional {
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+}
+
+.word-card .characters {
+  font-size: clamp(4.5rem, 13vw, 9rem);
+  line-height: 1.15;
+}
+
+.sentence-card {
+  max-width: 900px;
+}
+
+.sentence-card .characters {
+  font-size: clamp(2rem, 4.2vw, 3.05rem);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.traditional {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: clamp(1.2rem, 2.5vw, 1.75rem);
+  line-height: 1.55;
+}
+
+.answer-area {
+  width: min(100%, 850px);
+  min-height: 7rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.15rem;
+}
+
+.pinyin {
+  color: var(--accent);
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  line-height: 1.65;
+}
+
+.translation {
+  color: #403c35;
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  line-height: 1.55;
+}
+
+.card-reveal-controls,
+.confidence-controls {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.shortcut-rail {
+  display: flex;
+  width: 12rem;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-radius: 1.1rem;
+  padding: 1rem;
+  background: #292722;
+  color: var(--surface);
+}
+
+.shortcut-rail button,
+.confidence-controls button {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  align-items: center;
+  gap: 0.6rem;
+  border: 0;
+  border-radius: 0.7rem;
+  padding: 0.6rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.shortcut-rail button:hover {
+  background: #403d36;
+}
+
+kbd {
+  display: inline-flex;
+  min-width: 2rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, currentColor, transparent 65%);
+  border-radius: 0.4rem;
+  padding: 0.2rem 0.35rem;
+  font: 700 0.75rem ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.confidence-controls button {
+  grid-template-columns: auto auto;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.shortcut-list > div {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.shortcut-list dt,
+.shortcut-list dd {
+  margin: 0;
+}
+
 @media (max-width: 640px) {
   .site-header {
     align-items: flex-start;
@@ -327,6 +499,25 @@ h1 {
   .deck-card-controls {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .study-layout {
+    flex-direction: column;
+  }
+
+  .shortcut-rail {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flashcard {
+    min-height: 24rem;
+    padding: 1.5rem;
+  }
+
+  .sentence-card .characters {
+    font-size: clamp(1.75rem, 8vw, 2rem);
   }
 }
 

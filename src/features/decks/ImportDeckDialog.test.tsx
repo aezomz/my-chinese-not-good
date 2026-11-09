@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react"
+import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 
@@ -25,7 +25,7 @@ describe("ImportDeckDialog", () => {
     render(<ImportDeckDialog open onOpenChange={() => undefined} onImport={onImport} />)
     await user.upload(screen.getByLabelText("Upload JSON file"), file)
 
-    expect(onImport).toHaveBeenCalledWith('{"name":"Uploaded"}')
+    await waitFor(() => expect(onImport).toHaveBeenCalledWith('{"name":"Uploaded"}'))
   })
 
   it("shows an import error and does not claim success", async () => {
