@@ -1,0 +1,45 @@
+import { fireEvent, render, screen } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
+import { describe, expect, it, vi } from "vitest"
+
+import { ImportDeckDialog } from "./ImportDeckDialog"
+
+describe("ImportDeckDialog", () => {
+  it("imports pasted JSON through the shared text callback", async () => {
+    const user = userEvent.setup()
+    const onImport = vi.fn(() => ({ ok: true as const, value: { deckId: "mine" } }))
+
+    render(<ImportDeckDialog open onOpenChange={() => undefined} onImport={onImport} />)
+    fireEvent.change(screen.getByLabelText("Paste deck JSON"), { target: { value: '{"schemaVersion":1}' } })
+    await user.click(screen.getByRole("button", { name: "Import pasted JSON" }))
+
+    expect(onImport).toHaveBeenCalledWith('{"schemaVersion":1}')
+    expect(screen.getByText("Deck imported.")).toBeVisible()
+  })
+
+  it("imports an uploaded file through the same callback", async () => {
+    const user = userEvent.setup()
+    const onImport = vi.fn(() => ({ ok: true as const, value: { deckId: "mine" } }))
+    const file = new File(['{"name":"Uploaded"}'], "deck.json", { type: "application/json" })
+
+    render(<ImportDeckDialog open onOpenChange={() => undefined} onImport={onImport} />)
+    await user.upload(screen.getByLabelText("Upload JSON file"), file)
+
+    expect(onImport).toHaveBeenCalledWith('{"name":"Uploaded"}')
+  })
+
+  it("shows an import error and does not claim success", async () => {
+    const user = userEvent.setup()
+    const onImport = vi.fn(() => ({
+      ok: false as const,
+      error: { kind: "validation" as const, message: "cards: Add at least one card." },
+    }))
+
+    render(<ImportDeckDialog open onOpenChange={() => undefined} onImport={onImport} />)
+    fireEvent.change(screen.getByLabelText("Paste deck JSON"), { target: { value: "{}" } })
+    await user.click(screen.getByRole("button", { name: "Import pasted JSON" }))
+
+    expect(screen.getByRole("alert")).toHaveTextContent("cards: Add at least one card.")
+    expect(screen.queryByText("Deck imported.")).not.toBeInTheDocument()
+  })
+})

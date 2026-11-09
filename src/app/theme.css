@@ -117,6 +117,199 @@ h1 {
   font-size: 1.05rem;
 }
 
+.feature-view {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.view-heading,
+.deck-card,
+.deck-card-controls,
+.deck-actions,
+.dialog-heading,
+.dialog-actions {
+  display: flex;
+  align-items: center;
+}
+
+.view-heading,
+.deck-card,
+.dialog-heading {
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.view-heading h1,
+.deck-card h2 {
+  margin: 0;
+}
+
+.primary-button,
+.secondary-button,
+.danger-button,
+.icon-button,
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 0.7rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.primary-button {
+  background: var(--accent);
+  color: white;
+}
+
+.secondary-button,
+.icon-button {
+  border-color: var(--border);
+  background: var(--surface-strong);
+  color: var(--text);
+}
+
+.danger-button {
+  background: #a9342b;
+  color: white;
+}
+
+.icon-button {
+  min-width: 2.5rem;
+  padding: 0.55rem;
+}
+
+.icon-button.danger,
+.text-button.danger {
+  color: var(--confidence-1);
+}
+
+.text-button {
+  justify-self: start;
+  padding-inline: 0;
+  background: transparent;
+}
+
+.deck-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.deck-card {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.15rem;
+  background: var(--surface);
+}
+
+.deck-card-main p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
+.deck-card-controls,
+.deck-actions {
+  gap: 0.5rem;
+}
+
+.source-badge {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgb(30 28 24 / 48%);
+}
+
+.dialog-content {
+  position: fixed;
+  z-index: 50;
+  top: 50%;
+  left: 50%;
+  width: min(36rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.35rem;
+  background: var(--surface);
+  box-shadow: 0 2rem 5rem rgb(45 39 30 / 22%);
+}
+
+.dialog-content h2,
+.dialog-content p {
+  margin-top: 0;
+}
+
+.dialog-actions {
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.field-label {
+  display: block;
+  margin: 1rem 0 0.4rem;
+  font-weight: 750;
+}
+
+.json-input {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 0.8rem;
+  background: var(--surface-strong);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.divider {
+  margin: 1.25rem 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  text-align: center;
+}
+
+.divider span {
+  position: relative;
+  top: -0.7em;
+  padding: 0 0.65rem;
+  background: var(--surface);
+}
+
+.form-message,
+.error-banner {
+  border-radius: 0.75rem;
+  padding: 0.75rem 0.9rem;
+}
+
+.form-message.error,
+.error-banner {
+  background: #fbe9e7;
+  color: #852b25;
+}
+
+.form-message.success {
+  background: #e8f4eb;
+  color: #285c38;
+}
+
 @media (max-width: 640px) {
   .site-header {
     align-items: flex-start;
@@ -127,6 +320,13 @@ h1 {
   .view-tabs {
     overflow-x: auto;
     width: 100%;
+  }
+
+  .view-heading,
+  .deck-card,
+  .deck-card-controls {
+    align-items: stretch;
+    flex-direction: column;
   }
 }
 
