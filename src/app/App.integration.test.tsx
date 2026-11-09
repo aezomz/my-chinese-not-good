@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it } from "vitest"
 
 import { normalizeDeck } from "../features/decks/normalize"
 import { AppShell } from "./AppShell"
+import { PREFERENCES_KEY } from "./preferences"
 
 const interviewDeck = normalizeDeck({
   schemaVersion: 1,
@@ -51,5 +52,19 @@ describe("complete study flow", () => {
     await user.click(importButton)
     await user.click(screen.getByRole("button", { name: "Close import dialog" }))
     expect(importButton).toHaveFocus()
+  })
+
+  it("preserves corrupt preferences until the learner explicitly resets local data", async () => {
+    const user = userEvent.setup()
+    localStorage.setItem(PREFERENCES_KEY, "{")
+
+    render(<AppShell storage={localStorage} loadDecks={async () => [interviewDeck]} />)
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("corrupt")
+    await screen.findByText(interviewDeck.cards[0]!.simplified)
+    expect(localStorage.getItem(PREFERENCES_KEY)).toBe("{")
+
+    await user.click(screen.getByRole("button", { name: "Reset local data" }))
+    await waitFor(() => expect(localStorage.getItem(PREFERENCES_KEY)).not.toBe("{"))
   })
 })

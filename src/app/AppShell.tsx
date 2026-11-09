@@ -41,6 +41,7 @@ export function AppShell({
   const [shuffled, setShuffled] = useState(
     initialPreferences.ok ? initialPreferences.value.shuffled : false,
   )
+  const [preferencesWritable, setPreferencesWritable] = useState(initialPreferences.ok)
   const [bundledDecks, setBundledDecks] = useState<Deck[]>([])
   const [loadError, setLoadError] = useState<string | null>(null)
   const [storageError, setStorageError] = useState<StorageError | null>(
@@ -71,9 +72,10 @@ export function AppShell({
   }, [deckRepository, loadDecks])
 
   useEffect(() => {
+    if (!preferencesWritable) return
     const result = savePreferences(storage, { selectedDeckId, shuffled })
     if (!result.ok) setStorageError(result.error)
-  }, [selectedDeckId, shuffled, storage])
+  }, [preferencesWritable, selectedDeckId, shuffled, storage])
 
   const selectDeck = (deckId: string, startStudying = false) => {
     setSelectedDeckId(deckId)
@@ -91,6 +93,7 @@ export function AppShell({
     }
     setSelectedDeckId(bundledDecks[0]?.id ?? null)
     setShuffled(false)
+    setPreferencesWritable(true)
     setStorageError(null)
     setResetRevision((value) => value + 1)
   }
