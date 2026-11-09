@@ -38,6 +38,16 @@ describe("DeckRepository", () => {
     expect(repository.lastError()).toMatchObject({ kind: "corrupt" })
     expect(localStorage.getItem("mcng:v1:decks")).toBe("{")
   })
+
+  it("blocks writes to corrupt persisted data until explicit reset", () => {
+    localStorage.setItem("mcng:v1:decks", "{")
+    const repository = createDeckRepository(localStorage)
+
+    expect(repository.replace(deck("mine"), new Set())).toMatchObject({ ok: false })
+    expect(localStorage.getItem("mcng:v1:decks")).toBe("{")
+    expect(repository.reset()).toMatchObject({ ok: true })
+    expect(repository.replace(deck("mine"), new Set())).toMatchObject({ ok: true })
+  })
 })
 
 export { deck }

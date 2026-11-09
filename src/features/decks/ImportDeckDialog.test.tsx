@@ -42,4 +42,17 @@ describe("ImportDeckDialog", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("cards: Add at least one card.")
     expect(screen.queryByText("Deck imported.")).not.toBeInTheDocument()
   })
+
+  it("rejects an oversized upload before reading it into memory", async () => {
+    const user = userEvent.setup()
+    const readSpy = vi.spyOn(FileReader.prototype, "readAsText")
+    const file = new File([new Uint8Array(5 * 1024 * 1024)], "huge.json", { type: "application/json" })
+
+    render(<ImportDeckDialog open onOpenChange={() => undefined} onImport={vi.fn()} />)
+    await user.upload(screen.getByLabelText("Upload JSON file"), file)
+
+    expect(readSpy).not.toHaveBeenCalled()
+    expect(screen.getByRole("alert")).toHaveTextContent("too large")
+    readSpy.mockRestore()
+  })
 })

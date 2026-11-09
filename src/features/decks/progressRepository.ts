@@ -33,6 +33,7 @@ export function createProgressRepository(storage: Storage): ProgressRepository {
   }
 
   const replaceAll = (next: ProgressByDeck): StorageResult<void> => {
+    if (error) return { ok: false, error }
     const result = Object.keys(next).length === 0
       ? removeStoredValue(storage, PROGRESS_KEY)
       : writeJson(storage, PROGRESS_KEY, next)
@@ -43,10 +44,13 @@ export function createProgressRepository(storage: Storage): ProgressRepository {
     return result
   }
 
+  const getOwnDeck = (deckId: string): DeckProgress =>
+    Object.hasOwn(progress, deckId) ? progress[deckId]! : {}
+
   return {
-    get: (deckId) => structuredClone(progress[deckId] ?? {}),
+    get: (deckId) => structuredClone(getOwnDeck(deckId)),
     set: (deckId, cardId, confidence) =>
-      replaceAll({ ...progress, [deckId]: { ...(progress[deckId] ?? {}), [cardId]: confidence } }),
+      replaceAll({ ...progress, [deckId]: { ...getOwnDeck(deckId), [cardId]: confidence } }),
     replace: (deckId, deckProgress) => replaceAll({ ...progress, [deckId]: structuredClone(deckProgress) }),
     removeDeck: (deckId) => {
       const next = { ...progress }

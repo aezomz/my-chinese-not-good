@@ -20,13 +20,19 @@ const confidenceLabels: Array<[Confidence, string]> = [[1, "Again"], [2, "Hard"]
 export function StudyView({ deck, progressRepository, initialShuffled = false, onShuffleChange, hotkeysEnabled = true }: Props) {
   const [session, dispatch] = useReducer(reduceStudySession, deck, (value) => createStudySession(value, { shuffled: initialShuffled }))
   const [helpOpen, setHelpOpen] = useState(false)
+  const [writeError, setWriteError] = useState<string | null>(null)
   const currentId = session.order[session.index]
   const card = deck.cards.find((item) => item.id === currentId)
 
   const act = (action: StudyAction) => dispatch(action)
   const rate = (confidence: Confidence) => {
     if (!card) return
-    progressRepository.set(deck.id, card.id, confidence)
+    const result = progressRepository.set(deck.id, card.id, confidence)
+    if (!result.ok) {
+      setWriteError(result.error.message)
+      return
+    }
+    setWriteError(null)
     act({ type: "rate", confidence })
   }
   const toggleShuffle = () => {
@@ -67,6 +73,7 @@ export function StudyView({ deck, progressRepository, initialShuffled = false, o
           <button type="button" onClick={() => act({ type: "reveal-next" })}><kbd>Space</kbd><span>Reveal next</span></button>
         </aside>
       </div>
+      {writeError ? <p className="error-banner" role="alert">{writeError}</p> : null}
       <div className="confidence-controls" aria-label="Rate confidence">
         {confidenceLabels.map(([confidence, label]) => <button key={confidence} type="button" onClick={() => rate(confidence)}><kbd>{confidence}</kbd><span>{label}</span></button>)}
       </div>

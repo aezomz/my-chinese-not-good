@@ -33,6 +33,10 @@ export function DecksView({ bundledDecks, deckRepository, progressRepository, on
     try {
       const payload = parseImportText(text)
       if (payload.type === "deck-backup") {
+        const normalized = normalizeDeck(payload.deck)
+        if (deckRepository.list().some((item) => item.id === normalized.id) && !window.confirm(`Replace “${normalized.name}” and its confidence scores?`)) {
+          return storageFailure("conflict", "Import cancelled.")
+        }
         const result = restoreBackup(
           { schemaVersion: 1, type: "deck-backup", deck: payload.deck, confidence: payload.confidence },
           bundledDecks,
@@ -40,7 +44,7 @@ export function DecksView({ bundledDecks, deckRepository, progressRepository, on
           progressRepository,
         )
         if (!result.ok) return result
-        const deckId = normalizeDeck(payload.deck).id
+        const deckId = normalized.id
         setRevision((value) => value + 1)
         return { ok: true, value: { deckId } }
       }

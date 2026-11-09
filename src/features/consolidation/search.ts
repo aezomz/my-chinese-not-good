@@ -23,7 +23,7 @@ export function filterCards(
   const needle = normalizeSearchText(query)
 
   return cards.filter((card) => {
-    const rating = progress[card.id]
+    const rating = Object.hasOwn(progress, card.id) ? progress[card.id] : undefined
     const confidenceMatches = confidence === "all"
       || (confidence === "unrated" ? rating === undefined : rating === confidence)
     if (!confidenceMatches) return false

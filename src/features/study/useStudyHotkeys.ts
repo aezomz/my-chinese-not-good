@@ -29,6 +29,7 @@ export function useStudyHotkeys(actions: StudyHotkeyActions, enabled: boolean): 
       const key = event.key.toLocaleLowerCase("en")
 
       if (key === " ") {
+        if (event.target instanceof HTMLElement && event.target.closest("button, a, [role='button']")) return
         event.preventDefault()
         actions.revealNext()
       } else if (key === "a") actions.previous()

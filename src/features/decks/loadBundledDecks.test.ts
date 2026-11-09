@@ -43,6 +43,17 @@ describe("loadBundledDecks", () => {
     }
   })
 
+  it("keeps traditional interview wording aligned with the shared pinyin", async () => {
+    const path = join(process.cwd(), "public", "decks", "software-engineering-interview.json")
+    const deck = sourceDeckSchema.parse(JSON.parse(await readFile(path, "utf8")))
+    const byId = Object.fromEntries(deck.cards.map((card) => [card.id, card]))
+
+    expect(byId["software-engineer"]?.traditional).toBe("軟件工程師")
+    expect(byId.database?.traditional).toContain("訪問模式")
+    expect(byId.database?.traditional).toContain("數據庫")
+    expect(byId.performance?.traditional).toContain("優化性能")
+  })
+
   it("loads and validates all three indexed starter decks", async () => {
     const decks = await loadBundledDecks(createFetcher(), "/")
 

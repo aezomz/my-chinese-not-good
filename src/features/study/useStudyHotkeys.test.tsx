@@ -5,7 +5,7 @@ import { useStudyHotkeys, type StudyHotkeyActions } from "./useStudyHotkeys"
 
 function Harness({ actions, enabled = true }: { actions: StudyHotkeyActions; enabled?: boolean }) {
   useStudyHotkeys(actions, enabled)
-  return <><input aria-label="input" /><textarea aria-label="textarea" /><select aria-label="select"><option>one</option></select><div role="textbox" contentEditable aria-label="contenteditable" /></>
+  return <><input aria-label="input" /><textarea aria-label="textarea" /><select aria-label="select"><option>one</option></select><div role="textbox" contentEditable aria-label="contenteditable" /><button type="button">Good</button></>
 }
 
 function actions() {
@@ -54,5 +54,17 @@ describe("useStudyHotkeys", () => {
     const inactiveEvent = new KeyboardEvent("keydown", { key: " ", bubbles: true, cancelable: true })
     window.dispatchEvent(inactiveEvent)
     expect(inactiveEvent.defaultPrevented).toBe(false)
+  })
+
+  it("lets a focused button own Space activation", () => {
+    const callbacks = actions()
+    render(<Harness actions={callbacks} />)
+    const button = screen.getByRole("button", { name: "Good" })
+    button.focus()
+    const event = new KeyboardEvent("keydown", { key: " ", bubbles: true, cancelable: true })
+    button.dispatchEvent(event)
+
+    expect(event.defaultPrevented).toBe(false)
+    expect(callbacks.revealNext).not.toHaveBeenCalled()
   })
 })

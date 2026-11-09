@@ -65,7 +65,7 @@ export function ConsolidationView({ deck, progress, decks, onSelectDeck }: Props
           <thead><tr><th>Characters</th><th>Pinyin</th><th>English</th><th>Confidence</th></tr></thead>
           <tbody>
             {cards.map((card) => {
-              const rating = progress[card.id]
+              const rating = Object.hasOwn(progress, card.id) ? progress[card.id] : undefined
               const traditional = card.traditional && card.traditional !== card.simplified ? ` · ${card.traditional}` : ""
               return (
                 <tr key={card.id}>

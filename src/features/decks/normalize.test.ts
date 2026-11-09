@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import type { SourceDeck } from "./types"
+import { generatedCardId } from "./ids"
 import { normalizeDeck } from "./normalize"
 
 describe("normalizeDeck", () => {
@@ -52,5 +53,16 @@ describe("normalizeDeck", () => {
     }
 
     expect(normalizeDeck(source).cards[0]).toMatchObject({ kind: "word", traditional: undefined })
+  })
+
+  it("reserves explicit ids before assigning generated ids regardless of card order", () => {
+    const generatedCard = { simplified: "学习", pinyin: "xué xí", translation: "study" }
+    const explicitCard = { id: generatedCardId(generatedCard), simplified: "工作", pinyin: "gōng zuò", translation: "work" }
+    const first = normalizeDeck({ schemaVersion: 1, name: "Stable", cards: [generatedCard, explicitCard] })
+    const reordered = normalizeDeck({ schemaVersion: 1, name: "Stable", cards: [explicitCard, generatedCard] })
+
+    expect(Object.fromEntries(first.cards.map((card) => [card.simplified, card.id])))
+      .toEqual(Object.fromEntries(reordered.cards.map((card) => [card.simplified, card.id])))
+    expect(first.cards[0]?.id).not.toBe(explicitCard.id)
   })
 })

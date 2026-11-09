@@ -4,6 +4,7 @@ import { exportDeckBackup, restoreBackup } from "./backup"
 import { createDeckRepository } from "./deckRepository"
 import { createProgressRepository } from "./progressRepository"
 import { normalizeDeck } from "./normalize"
+import { parseImportText, MAX_IMPORT_BYTES } from "./schema"
 import type { DeckBackup } from "./types"
 
 const normalized = (id: string, cardIds: string[]) =>
@@ -69,5 +70,20 @@ describe("deck backups", () => {
 
     expect(restoreBackup(backup, [bundled], decks, progress)).toMatchObject({ ok: false })
     expect(progress.get("bundled")).toEqual({ one: 2 })
+  })
+
+  it("can restore a backup produced from a valid near-limit deck import", () => {
+    const cards = Array.from({ length: 4000 }, (_, index) => ({
+      id: `c${index}`,
+      simplified: "学习",
+      pinyin: "xué xí",
+      translation: `${index}-${"x".repeat(170)}`,
+    }))
+    const sourceText = JSON.stringify({ schemaVersion: 1, id: "large", name: "Large", cards })
+    expect(new TextEncoder().encode(sourceText).byteLength).toBeLessThan(MAX_IMPORT_BYTES)
+    const imported = parseImportText(sourceText)
+    const backup = exportDeckBackup(normalizeDeck(imported.deck), {})
+    expect(new TextEncoder().encode(backup).byteLength).toBeGreaterThan(MAX_IMPORT_BYTES)
+    expect(() => parseImportText(backup)).not.toThrow()
   })
 })

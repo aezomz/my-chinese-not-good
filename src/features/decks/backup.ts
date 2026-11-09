@@ -5,7 +5,7 @@ import type { DeckProgress, ProgressRepository } from "./progressRepository"
 import type { Deck, DeckBackup } from "./types"
 
 export function exportDeckBackup(deck: Deck, progress: DeckProgress): string {
-  return JSON.stringify({ schemaVersion: 1, type: "deck-backup", deck, confidence: progress }, null, 2)
+  return JSON.stringify({ schemaVersion: 1, type: "deck-backup", deck, confidence: progress })
 }
 
 function confidenceMatches(deck: Deck, confidence: DeckProgress): boolean {

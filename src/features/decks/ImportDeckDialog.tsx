@@ -2,6 +2,7 @@ import * as Dialog from "@radix-ui/react-dialog"
 import { useState, type RefObject } from "react"
 
 import type { StorageResult } from "../../shared/storage"
+import { MAX_BACKUP_BYTES } from "./schema"
 
 interface Props {
   open: boolean
@@ -61,6 +62,10 @@ export function ImportDeckDialog({ open, onOpenChange, onImport, returnFocusRef 
             onChange={async (event) => {
               const file = event.currentTarget.files?.[0]
               if (!file) return
+              if (file.size > MAX_BACKUP_BYTES) {
+                setMessage({ kind: "error", text: "This JSON file is too large. The maximum backup size is 4 MiB." })
+                return
+              }
               try {
                 submit(await readFile(file))
               } catch (error) {

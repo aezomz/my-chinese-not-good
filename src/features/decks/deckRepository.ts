@@ -31,6 +31,7 @@ export function createDeckRepository(storage: Storage): DeckRepository {
   }
 
   const replaceAll = (next: Deck[]): StorageResult<void> => {
+    if (error) return { ok: false, error }
     const result = next.length === 0
       ? removeStoredValue(storage, DECKS_KEY)
       : writeJson(storage, DECKS_KEY, next)

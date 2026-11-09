@@ -3,6 +3,7 @@ import { z } from "zod"
 import type { ImportPayload, SourceDeck } from "./types"
 
 export const MAX_IMPORT_BYTES = 1024 * 1024
+export const MAX_BACKUP_BYTES = 4 * 1024 * 1024
 export const MAX_CARDS = 5000
 
 const identifierSchema = z.string().trim().min(1).max(160)
@@ -50,8 +51,9 @@ const backupSchema = z.object({
 
 export function parseImportText(text: string): ImportPayload {
   if (!text.trim()) throw new Error("JSON input is empty")
-  if (new TextEncoder().encode(text).byteLength > MAX_IMPORT_BYTES) {
-    throw new Error("JSON input exceeds 1 MiB")
+  const byteLength = new TextEncoder().encode(text).byteLength
+  if (byteLength > MAX_BACKUP_BYTES) {
+    throw new Error("JSON input exceeds 4 MiB")
   }
 
   let value: unknown
@@ -65,6 +67,8 @@ export function parseImportText(text: string): ImportPayload {
     const backup = backupSchema.parse(value)
     return { type: "deck-backup", deck: backup.deck, confidence: backup.confidence }
   }
+
+  if (byteLength > MAX_IMPORT_BYTES) throw new Error("Deck JSON exceeds 1 MiB")
 
   return { type: "deck", deck: sourceDeckSchema.parse(value) }
 }
