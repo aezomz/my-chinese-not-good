@@ -10,6 +10,7 @@ export interface StudyHotkeyActions {
   revealAll: () => void
   revealNext: () => void
   toggleShuffle: () => void
+  toggleTraditional: () => void
   rate: (confidence: Confidence) => void
   showHelp: () => void
 }
@@ -38,6 +39,7 @@ export function useStudyHotkeys(actions: StudyHotkeyActions, enabled: boolean): 
       else if (key === "e") actions.toggleTranslation()
       else if (key === "f") actions.revealAll()
       else if (key === "t") actions.toggleShuffle()
+      else if (key === "r") actions.toggleTraditional()
       else if (key === "?") actions.showHelp()
       else if (["1", "2", "3", "4"].includes(key)) actions.rate(Number(key) as Confidence)
     }

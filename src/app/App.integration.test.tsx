@@ -33,6 +33,53 @@ const twoCardDeck = normalizeDeck({
 describe("complete study flow", () => {
   beforeEach(() => localStorage.clear())
 
+  it("remembers font size and the Traditional Chinese hotkey setting across reloads", async () => {
+    const user = userEvent.setup()
+    const loadDecks = async () => [interviewDeck]
+    const first = render(<AppShell storage={localStorage} loadDecks={loadDecks} />)
+    const size = await screen.findByRole("combobox", { name: "Font size" })
+    expect(within(size).getAllByRole("option")).toHaveLength(4)
+    await user.selectOptions(size, "small")
+    // Leave the select so that the keyboard shortcut belongs to study again.
+    await user.click(screen.getByRole("heading", { name: "Study" }))
+    await user.keyboard("r")
+    expect(screen.queryByText(interviewDeck.cards[0]!.traditional!)).not.toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "Traditional Chinese: off" })).toHaveAttribute("aria-pressed", "false")
+    expect(document.querySelector(".app-shell")).toHaveAttribute("data-font-size", "small")
+    await user.keyboard("f")
+    expect(screen.queryByText(interviewDeck.cards[0]!.traditional!)).not.toBeInTheDocument()
+
+    first.unmount()
+    render(<AppShell storage={localStorage} loadDecks={loadDecks} />)
+    expect(await screen.findByRole("combobox", { name: "Font size" })).toHaveValue("small")
+    expect(screen.queryByText(interviewDeck.cards[0]!.traditional!)).not.toBeInTheDocument()
+    await user.click(screen.getByRole("button", { name: "Traditional Chinese: off" }))
+    expect(screen.getByText(interviewDeck.cards[0]!.traditional!)).toBeVisible()
+    await user.keyboard("?")
+    expect(screen.getByRole("dialog", { name: "Keyboard shortcuts" })).toHaveTextContent("Toggle Traditional Chinese")
+  })
+
+  it("switches decks directly from the study heading and remembers the selection", async () => {
+    const user = userEvent.setup()
+    const loadDecks = async () => [interviewDeck, twoCardDeck]
+    const first = render(<AppShell storage={localStorage} loadDecks={loadDecks} />)
+    const selector = await screen.findByRole("combobox", { name: "Study deck" })
+    expect(within(selector).getAllByRole("option")).toHaveLength(2)
+    await user.selectOptions(selector, twoCardDeck.id)
+    const panel = within(screen.getByRole("tabpanel", { name: "Study" }))
+    expect(panel.getByText("一")).toBeVisible()
+    await user.click(panel.getByRole("button", { name: /Next/ }))
+    expect(panel.getByText("二")).toBeVisible()
+    await user.selectOptions(screen.getByRole("combobox", { name: "Study deck" }), interviewDeck.id)
+    expect(panel.getByText(interviewDeck.cards[0]!.simplified)).toBeVisible()
+    await user.selectOptions(screen.getByRole("combobox", { name: "Study deck" }), twoCardDeck.id)
+    expect(panel.getByText("一")).toBeVisible()
+
+    first.unmount()
+    render(<AppShell storage={localStorage} loadDecks={loadDecks} />)
+    await waitFor(() => expect(screen.getByRole("combobox", { name: "Study deck" })).toHaveValue(twoCardDeck.id))
+  })
+
   it("persists a sentence confidence rating into consolidation across reloads", async () => {
     const user = userEvent.setup()
     const loadDecks = async () => [interviewDeck]
@@ -42,7 +89,7 @@ describe("complete study flow", () => {
     expect(within(studyPanel).getByText(interviewDeck.cards[0]!.simplified)).toBeVisible()
     expect(within(studyPanel).queryByText(interviewDeck.cards[0]!.pinyin)).not.toBeInTheDocument()
     await user.keyboard("f")
-    expect(within(studyPanel).getByText(interviewDeck.cards[0]!.pinyin)).toBeVisible()
+    within(studyPanel).getAllByText(interviewDeck.cards[0]!.pinyin).forEach((item) => expect(item).toBeVisible())
     await user.keyboard("3")
     await user.click(screen.getByRole("tab", { name: "Consolidation" }))
     expect(screen.getByRole("cell", { name: "3 / 4" })).toBeVisible()

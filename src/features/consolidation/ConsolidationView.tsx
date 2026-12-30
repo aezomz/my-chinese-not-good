@@ -10,9 +10,10 @@ interface Props {
   progress: DeckProgress
   decks: Deck[]
   onSelectDeck: (deckId: string) => void
+  showTraditional?: boolean
 }
 
-export function ConsolidationView({ deck, progress, decks, onSelectDeck }: Props) {
+export function ConsolidationView({ deck, progress, decks, onSelectDeck, showTraditional = true }: Props) {
   const [query, setQuery] = useState("")
   const [confidence, setConfidence] = useState<ConfidenceFilter>("all")
   const cards = useMemo(
@@ -66,7 +67,7 @@ export function ConsolidationView({ deck, progress, decks, onSelectDeck }: Props
           <tbody>
             {cards.map((card) => {
               const rating = Object.hasOwn(progress, card.id) ? progress[card.id] : undefined
-              const traditional = card.traditional && card.traditional !== card.simplified ? ` · ${card.traditional}` : ""
+              const traditional = showTraditional && card.traditional && card.traditional !== card.simplified ? ` · ${card.traditional}` : ""
               return (
                 <tr key={card.id}>
                   <td className="table-characters">{card.simplified}{traditional}</td>

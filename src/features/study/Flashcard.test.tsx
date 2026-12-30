@@ -27,4 +27,10 @@ describe("Flashcard", () => {
     render(<Flashcard card={{ ...card, traditional: card.simplified }} showPinyin showTranslation onTogglePinyin={vi.fn()} onToggleTranslation={vi.fn()} onRevealAll={vi.fn()} />)
     expect(screen.getAllByText(card.simplified)).toHaveLength(1)
   })
+
+  it("places the deck's supplied pinyin directly after each Chinese phrase", () => {
+    render(<Flashcard card={card} showPinyin showTranslation onTogglePinyin={vi.fn()} onToggleTranslation={vi.fn()} onRevealAll={vi.fn()} />)
+    expect(screen.getByText(card.simplified).nextElementSibling).toHaveTextContent(card.pinyin)
+    expect(screen.getByText(card.traditional!).nextElementSibling).toHaveTextContent(card.pinyin)
+  })
 })

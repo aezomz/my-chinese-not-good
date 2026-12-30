@@ -11,7 +11,7 @@ function Harness({ actions, enabled = true }: { actions: StudyHotkeyActions; ena
 function actions() {
   return {
     previous: vi.fn(), next: vi.fn(), togglePinyin: vi.fn(), toggleTranslation: vi.fn(),
-    revealAll: vi.fn(), revealNext: vi.fn(), toggleShuffle: vi.fn(), rate: vi.fn(), showHelp: vi.fn(),
+    revealAll: vi.fn(), revealNext: vi.fn(), toggleShuffle: vi.fn(), toggleTraditional: vi.fn(), rate: vi.fn(), showHelp: vi.fn(),
   }
 }
 
@@ -19,6 +19,7 @@ describe("useStudyHotkeys", () => {
   it.each([
     ["a", "previous"], ["d", "next"], ["w", "togglePinyin"], ["e", "toggleTranslation"],
     ["f", "revealAll"], ["t", "toggleShuffle"], ["?", "showHelp"],
+    ["r", "toggleTraditional"],
   ] as const)("%s triggers %s", (key, action) => {
     const callbacks = actions()
     render(<Harness actions={callbacks} />)

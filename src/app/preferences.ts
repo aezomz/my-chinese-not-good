@@ -1,15 +1,20 @@
 import { readJson, writeJson, type StorageResult } from "../shared/storage"
+import { fontSizes, type FontSize } from "../shared/FontSizeControl"
 
 export const PREFERENCES_KEY = "mcng:v1:preferences"
 
 export interface Preferences {
   selectedDeckId: string | null
   shuffled: boolean
+  fontSize: FontSize
+  showTraditional: boolean
 }
 
 const defaultPreferences: Preferences = {
   selectedDeckId: null,
   shuffled: false,
+  fontSize: "medium",
+  showTraditional: true,
 }
 
 export function loadPreferences(storage: Storage): StorageResult<Preferences> {
@@ -24,6 +29,8 @@ export function loadPreferences(storage: Storage): StorageResult<Preferences> {
     || !("shuffled" in value)
     || (value.selectedDeckId !== null && typeof value.selectedDeckId !== "string")
     || typeof value.shuffled !== "boolean"
+    || ("fontSize" in value && !fontSizes.includes(value.fontSize as FontSize))
+    || ("showTraditional" in value && typeof value.showTraditional !== "boolean")
   ) {
     return {
       ok: false,
@@ -36,6 +43,8 @@ export function loadPreferences(storage: Storage): StorageResult<Preferences> {
     value: {
       selectedDeckId: value.selectedDeckId,
       shuffled: value.shuffled,
+      fontSize: "fontSize" in value ? value.fontSize as FontSize : defaultPreferences.fontSize,
+      showTraditional: "showTraditional" in value ? value.showTraditional as boolean : defaultPreferences.showTraditional,
     },
   }
 }

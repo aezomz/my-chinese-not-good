@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react"
+import { render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it } from "vitest"
 
@@ -17,6 +17,28 @@ const deck = normalizeDeck({
 })
 
 describe("StudyView", () => {
+  it("groups basic navigation beneath the words and keeps advanced controls in help", async () => {
+    const user = userEvent.setup()
+    render(<StudyView deck={deck} progressRepository={createProgressRepository(localStorage)} />)
+
+    const navigation = within(screen.getByRole("group", { name: "Navigate cards" }))
+    await user.click(navigation.getByRole("button", { name: /Reveal next/ }))
+    expect(screen.getByText("yī")).toBeVisible()
+    await user.click(navigation.getByRole("button", { name: /Next/ }))
+    expect(screen.getByText("二")).toBeVisible()
+    expect(screen.queryByText("yī")).not.toBeInTheDocument()
+    await user.click(navigation.getByRole("button", { name: /Previous/ }))
+    expect(screen.getByText("一")).toBeVisible()
+    expect(screen.queryByRole("button", { name: /Shuffle/ })).not.toBeInTheDocument()
+
+    await user.keyboard("?")
+    const help = within(screen.getByRole("dialog", { name: "Keyboard shortcuts" }))
+    expect(help.getByText("Toggle pinyin")).toBeVisible()
+    const shuffle = help.getByRole("button", { name: "Shuffle off" })
+    await user.click(shuffle)
+    expect(shuffle).toHaveAttribute("aria-pressed", "true")
+  })
+
   it("shows a write error and keeps the current card when rating cannot be saved", async () => {
     const user = userEvent.setup()
     const storage: Storage = {
